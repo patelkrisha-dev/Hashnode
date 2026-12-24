@@ -7,7 +7,7 @@ const authMiddleware = require("../middleware/authMiddleware");
 const {
   getProfile,
   updateProfile
-} = require("../controllers/usercontroller");
+} = require("../controllers/userController");
 
 const {
   getPublicProfile
