@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 import {
@@ -20,6 +20,7 @@ import {
 
 function Navbar() {
   const { user, logout } = useAuth();
+  const navigate = useNavigate();
 
   const [expanded, setExpanded] = useState(false);
 
@@ -34,15 +35,19 @@ function Navbar() {
   const getLinkClass = ({ isActive }) =>
     isActive ? "sidebar-link active" : "sidebar-link";
 
+  const handleLogout = () => {
+    logout();
+    window.location.href = "/home";
+  };
+
   return (
     <aside className={`sidebar ${expanded ? "expanded-sidebar" : "compact-sidebar"}`}>
 
       {/* SIDEBAR HEADER */}
-
       <div className="sidebar-header">
 
         {expanded && (
-          <NavLink to="/" className="sidebar-brand">
+          <NavLink to="/home" className="sidebar-brand">
             <span className="brand-symbol">◆</span>
             hashnode
           </NavLink>
@@ -59,7 +64,6 @@ function Navbar() {
       </div>
 
       {/* SEARCH */}
-
       {expanded && (
         <div className="sidebar-search">
           <Search size={18} />
@@ -69,10 +73,9 @@ function Navbar() {
       )}
 
       {/* NAVIGATION */}
-
       <div className="sidebar-navigation">
 
-        <NavLink to="/" end className={getLinkClass} title="Home">
+        <NavLink to="/home" className={getLinkClass} title="Home">
           <House size={21} />
           {expanded && <span>Home</span>}
         </NavLink>
@@ -104,7 +107,6 @@ function Navbar() {
       </div>
 
       {/* BOTTOM SECTION */}
-
       <div className="sidebar-bottom">
 
         {expanded && (
@@ -122,7 +124,7 @@ function Navbar() {
 
             <button
               className="sidebar-link sidebar-logout"
-              onClick={logout}
+              onClick={handleLogout}
               title="Logout"
             >
               <LogOut size={21} />

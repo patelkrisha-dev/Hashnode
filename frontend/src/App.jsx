@@ -23,7 +23,7 @@ function RootRedirect() {
     return <div>Loading...</div>;
   }
 
-  return <Navigate to={user ? "/dashboard" : "/login"} replace />;
+  return <Navigate to={user ? "/dashboard" : "/home"} replace />;
 }
 
 function App() {
