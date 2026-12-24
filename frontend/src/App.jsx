@@ -1,8 +1,9 @@
 
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 
 import Navbar from "./components/Navbar";
 import ProtectedRoute from "./components/ProtectedRoute";
+import { useAuth } from "./context/AuthContext";
 
 import Home from "./pages/home";
 import Login from "./pages/login";
@@ -15,14 +16,27 @@ import Settings from "./pages/Settings";
 import Tags from "./pages/Tags";
 import TagPosts from "./pages/TagPosts";
 
+function RootRedirect() {
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
+  return <Navigate to={user ? "/dashboard" : "/login"} replace />;
+}
+
 function App() {
   return (
     <>
       <Navbar />
 
       <Routes>
+        {/* First Page */}
+        <Route path="/" element={<RootRedirect />} />
+
         {/* Public Pages */}
-        <Route path="/" element={<Home />} />
+        <Route path="/home" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/post/:slug" element={<PostDetails />} />
