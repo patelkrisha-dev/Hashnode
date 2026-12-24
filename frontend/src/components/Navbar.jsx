@@ -37,7 +37,7 @@ function Navbar() {
 
   const handleLogout = () => {
     logout();
-    window.location.href = "/home";
+    navigate("/home", { replace: true });
   };
 
   return (
