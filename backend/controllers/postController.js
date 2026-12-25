@@ -1,5 +1,7 @@
-
 const Post = require("../models/post");
+
+// Treat typed text as plain text, so "C++" does not break the search
+const escapeRegex = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 // CREATE POST
 const createPost = async (req, res) => {
@@ -60,7 +62,7 @@ const getAllPosts = async (req, res) => {
 
     if (search) {
       filter.title = {
-        $regex: search,
+        $regex: escapeRegex(search),
         $options: "i"
       };
     }

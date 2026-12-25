@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
@@ -47,7 +46,7 @@ function Editor() {
           }
         });
 
-        const post = response.data.find(
+        const post = response.data.posts.find(
           (item) => item._id === id
         );
 

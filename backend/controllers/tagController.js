@@ -1,5 +1,7 @@
-
 const Post = require("../models/post");
+
+// Treat typed text as plain text, so "C++" does not break the search
+const escapeRegex = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 // Get all tags with published post counts
 const getAllTags = async (req, res) => {
@@ -48,7 +50,7 @@ const getPostsByTag = async (req, res) => {
     const posts = await Post.find({
       status: "published",
       tags: {
-        $regex: `^${tag}$`,
+        $regex: `^${escapeRegex(tag)}$`,
         $options: "i"
       }
     })

@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
@@ -28,7 +27,7 @@ function PostDetails() {
         setError("");
 
         const response = await API.get(`/posts/${slug}`);
-        setPost(response.data);
+        setPost(response.data.post);
 
       } catch (error) {
         setError(
